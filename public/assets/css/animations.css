@@ -1,0 +1,47 @@
+/* Keyframes, hero effects, scroll reveal, motion preferences */
+/* ===== Animations & Effects ===== */
+html { scroll-behavior: smooth; }
+#scroll-progress { position: fixed; top: 0; left: 0; height: 3px; width: 0; z-index: 60;
+  background: linear-gradient(90deg,#10b981,#fbbf24,#f43f5e); box-shadow: 0 0 8px rgba(251,191,36,.6); transition: width .1s linear; }
+
+/* Hero: floating glow blobs + staggered entrance */
+.hero-fx { position: relative; overflow: hidden; }
+.hero-fx::before, .hero-fx::after { content:""; position:absolute; border-radius:50%; filter: blur(70px); opacity:.35; pointer-events:none; }
+.hero-fx::before { width: 320px; height: 320px; background:#10b981; top:-90px; left:-80px; animation: floatA 12s ease-in-out infinite; }
+.hero-fx::after  { width: 300px; height: 300px; background:#fbbf24; bottom:-100px; right:-70px; animation: floatB 14s ease-in-out infinite; }
+.hero-fx > div { position: relative; z-index: 1; }
+@keyframes floatA { 0%,100%{transform:translate(0,0) scale(1)} 50%{transform:translate(70px,50px) scale(1.2)} }
+@keyframes floatB { 0%,100%{transform:translate(0,0) scale(1)} 50%{transform:translate(-60px,-40px) scale(1.15)} }
+@keyframes fadeUp { from{opacity:0; transform:translateY(22px)} to{opacity:1; transform:none} }
+.hero-fx > div > * { animation: fadeUp .7s cubic-bezier(.2,.7,.2,1) both; }
+.hero-fx > div > *:nth-child(1){animation-delay:.05s} .hero-fx > div > *:nth-child(2){animation-delay:.15s}
+.hero-fx > div > *:nth-child(3){animation-delay:.25s} .hero-fx > div > *:nth-child(4){animation-delay:.35s}
+.hero-fx > div > *:nth-child(5){animation-delay:.45s} .hero-fx > div > *:nth-child(6){animation-delay:.55s}
+.hero-fx > div > *:nth-child(7){animation-delay:.65s}
+
+/* Shimmering headline highlight */
+.hero-fx h1 .text-amber-400 { background: linear-gradient(90deg,#fbbf24,#fde68a,#f59e0b,#fbbf24); background-size:250% 100%;
+  -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; animation: shimmer 4s linear infinite; }
+@keyframes shimmer { to { background-position: -250% 0; } }
+
+
+/* Scroll reveal */
+.js .reveal { opacity:0; transform: translateY(28px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+.js .reveal.in { opacity:1; transform:none; }
+
+
+/* Telegram buttons gentle wiggle */
+a[href^="https://t.me/"] { animation: wiggle 5s ease-in-out infinite; }
+@keyframes wiggle { 0%,90%,100%{transform:rotate(0)} 93%{transform:rotate(-2deg)} 96%{transform:rotate(2deg)} }
+a[href^="https://t.me/"]:hover { animation: none; }
+
+
+/* Logo float */
+header img { animation: logoFloat 4s ease-in-out infinite; transition: filter .3s; }
+header img:hover { filter: drop-shadow(0 4px 10px rgba(245,158,11,.5)); }
+@keyframes logoFloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-3px)} }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .js .reveal { opacity:1; transform:none; }
+}

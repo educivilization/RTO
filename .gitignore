@@ -1,0 +1,15 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Dependencies and build output (if a Tailwind build step is added later)
+node_modules/
+dist/
+
+# Logs and local env files
+*.log
+.env
+.dev.vars
+.wrangler/

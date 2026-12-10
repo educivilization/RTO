@@ -1,0 +1,12 @@
+{
+  "name": "rssbtest-online",
+  "version": "1.0.0",
+  "private": true,
+  "description": "RSSB CET mock test series site with Razorpay checkout and automatic Telegram access",
+  "scripts": {
+    "test": "node --test tests/flow.test.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

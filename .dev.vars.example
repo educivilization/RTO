@@ -1,0 +1,10 @@
+# Copy to .dev.vars for local testing with `wrangler pages dev`. Never commit the real file.
+RAZORPAY_KEY_ID=rzp_test_xxxxxxxxxxxx
+RAZORPAY_KEY_SECRET=xxxxxxxxxxxxxxxx
+RAZORPAY_WEBHOOK_SECRET=choose-a-long-random-string
+TELEGRAM_BOT_TOKEN=123456:ABC-DEF
+TELEGRAM_WEBHOOK_SECRET=another-long-random-string
+BOT_USERNAME=rssbtestonline_bot
+CHANNEL_CET_ID=-1001234567890
+CHANNEL_ALL_ID=-1009876543210
+SITE_URL=https://rssbtest.online
