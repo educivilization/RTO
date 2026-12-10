@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://rssbtest.online/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://rssbtest.online/terms.html</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://rssbtest.online/privacy.html</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://rssbtest.online/refund.html</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://rssbtest.online/contact.html</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+</urlset>
