@@ -18,6 +18,33 @@ export const sendMessage = (env, chatId, text, extra = {}) =>
     ...extra,
   });
 
+/** Sends a photo (by Telegram file_id) with a caption. */
+export const sendPhoto = (env, chatId, photo, caption, extra = {}) =>
+  api(env, 'sendPhoto', { chat_id: chatId, photo, caption, parse_mode: 'HTML', ...extra });
+
+/** Sends a document (by Telegram file_id) with a caption. */
+export const sendDocument = (env, chatId, document, caption, extra = {}) =>
+  api(env, 'sendDocument', { chat_id: chatId, document, caption, parse_mode: 'HTML', ...extra });
+
+/** Stops the loading spinner on an inline button and optionally shows a small message. */
+export const answerCallbackQuery = (env, callbackQueryId, text = '', showAlert = false) =>
+  api(env, 'answerCallbackQuery', {
+    callback_query_id: callbackQueryId,
+    text: String(text).slice(0, 190),
+    show_alert: showAlert,
+  });
+
+/** Replaces the inline buttons under an existing message. */
+export const setReplyMarkup = (env, chatId, messageId, replyMarkup) =>
+  api(env, 'editMessageReplyMarkup', { chat_id: chatId, message_id: messageId, reply_markup: replyMarkup });
+
+/** Escapes text that is inserted into a parse_mode=HTML message. */
+export const escapeHtml = (value) =>
+  String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+
 /** One-time invite link: valid for 1 hour and usable by a single person. */
 export async function createInviteLink(env, chatId, name) {
   const result = await api(env, 'createChatInviteLink', {
