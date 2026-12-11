@@ -5,7 +5,7 @@
  */
 const APP_CONFIG = {
   // Online payment (Razorpay + automatic Telegram invite). Set to false to show only manual UPI.
-  onlinePayment: true,
+  onlinePayment: false,
   botUsername: "rssbtestonline_bot",
   siteName: "rssbtest.online",
   adminTelegramUsername: "rssbtestonline",
