@@ -12,7 +12,7 @@ function openCheckoutModal(planId) {
     `बैंकिंग नाम: <strong>${APP_CONFIG.bankingName}</strong> — कृपया पूरे <strong>₹${plan.price}</strong> का भुगतान करें`;
 
   const encodedMessage = encodeURIComponent(plan.preFilledText);
-  const tgUrl = `https://t.me/${APP_CONFIG.adminTelegramUsername}?text=${encodedMessage}`;
+  const tgUrl = `https://t.me/${APP_CONFIG.botUsername || "rssbtestonline_bot"}?start=buy_${plan.id}`;
   document.getElementById("checkout-telegram-btn").href = tgUrl;
 
   renderUpiQrCode(plan.price, plan.id);
