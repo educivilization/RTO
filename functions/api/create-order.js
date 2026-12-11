@@ -45,6 +45,6 @@ export async function onRequestPost({ request, env }) {
     });
   } catch (error) {
     console.error('create-order', error.message);
-    return json({ error: 'order_failed', detail: String(error.message) }, 502);
+    return json({ error: 'order_failed' }, 502);
   }
 }
