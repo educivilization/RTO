@@ -2,7 +2,7 @@
 
 Landing site for **rssbtest.online**, a bilingual (Hindi + English) mock test series for the Rajasthan RSSB CET (Graduate level) exam, with OMR-style practice and a free demo test.
 
-The frontend is a static site (plain HTML, CSS and vanilla JavaScript, Tailwind via CDN) with no build step. Payments and Telegram access are handled by a small serverless backend on **Cloudflare Pages Functions** with a **D1** database.
+The frontend is a static site (plain HTML, CSS and vanilla JavaScript, Tailwind compiled to a committed stylesheet, self-hosted fonts) with no deploy-time build step. Payments and Telegram access are handled by a small serverless backend on **Cloudflare Pages Functions** with a **D1** database.
 
 ## Features
 
@@ -12,7 +12,8 @@ The frontend is a static site (plain HTML, CSS and vanilla JavaScript, Tailwind 
 - Online checkout with Razorpay, then an automatic one-time invite link to the private Telegram channel (sent by the bot)
 - Manual UPI fallback: generated QR code, copy-UPI button and a pre-filled Telegram message
 - FAQ and "coming soon" exam sections rendered from data
-- Scroll-reveal animations, hero effects and a `prefers-reduced-motion` fallback
+- Hero OMR practice sheet (tap bubbles: a blank answer costs -0.67, option E costs 0), live exam countdown
+- Accessible modals (focus trap, Escape, focus restore) and a `prefers-reduced-motion` fallback
 
 ## How the payment flow works
 
@@ -95,3 +96,9 @@ The site is deployed on **Cloudflare Pages** (build output directory `public`, n
 This is an independent educational platform. It is not affiliated with, authorised or endorsed by RSSB / RSMSSB, BSER Ajmer or the Government of Rajasthan.
 
 &copy; 2026-27 rssbtest.online. All rights reserved.
+
+## Design system and tooling
+
+- Tokens and components live in `public/assets/css/design.css` (ink navy, test red, saffron; Khand + Mukta, self-hosted in `assets/fonts`).
+- Tailwind utilities used by modals and JS-rendered markup are compiled: after adding new utility classes run `npm run build:css` and commit `public/assets/css/tailwind.css`.
+- `npm test` runs the payment-flow tests; `npm run test:e2e` runs the Playwright browser tests (layout at 390/768/1440, OMR sheet, modals, demo test, reduced motion). Set `SHOTS=dir` to save screenshots.
