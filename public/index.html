@@ -1,13 +1,16 @@
 <!DOCTYPE html>
-<html lang="hi" class="scroll-smooth">
+<html lang="hi">
 <head>
 <meta charset="UTF-8" />
   <link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png" />
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
   <link rel="manifest" href="site.webmanifest" />
-  <meta name="theme-color" content="#0f172a" />
+  <meta name="theme-color" content="#0e1b3d" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preload" href="assets/fonts/khand-devanagari-700-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/mukta-devanagari-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="assets/css/fonts.css" />
   <title>RSSB CET Graduation Test Series 2026–2027 | Rajasthan CET, REET, VDO, Patwari &amp; LDC Mock Tests – rssbtest.online</title>
   <meta name="description" content="असली OMR पैटर्न पर आधारित RSSB CET स्नातक स्तर (14–16 जनवरी 2027) के द्विभाषी HTML मॉक टेस्ट और PDF (5th Option 'E' व -0.67 नेगेटिव मार्किंग सहित)। लॉन्च ऑफर ₹10।" />
   <link rel="canonical" href="https://rssbtest.online/" />
@@ -22,462 +25,185 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
 
-  <!-- Google Fonts: Inter + Noto Sans Devanagari for crisp Hindi rendering -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="assets/js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="assets/css/tailwind.css" />
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
 
   <!-- Lightweight QR Code Generator for dynamic UPI QR rendering -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" integrity="sha512-ZDSPMa/JM1D+7kdg2x3BsruQ6T/JpJo3jWDWkCZsP+5yVyp1KfESqLI+7RqB5k24F7p2cV7i2YHh/890y6P6Sw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
-  <link rel="stylesheet" href="assets/css/base.css" />
-  <link rel="stylesheet" href="assets/css/animations.css" />
-  <link rel="stylesheet" href="assets/css/components.css" />
+  <link rel="stylesheet" href="assets/css/design.css" />
 </head>
-<body class="antialiased selection:bg-blue-100 selection:text-blue-900">
-  <div id="scroll-progress" aria-hidden="true"></div>
+<body class="antialiased">
+  <a href="#plans-section" class="sr-only focus:not-sr-only focus:fixed focus:z-50 focus:bg-white focus:p-3">Skip to plans</a>
 
-  <!-- SECTION 1: STICKY OFFER TOP BAR -->
-  <div id="top-offer-bar" class="sticky top-0 z-40 bg-slate-900 text-white border-b border-slate-800 shadow-sm">
-    <div class="max-w-6xl mx-auto px-3 py-2 flex items-center justify-between gap-2 text-xs sm:text-sm">
-      <div class="flex items-center gap-2 font-medium truncate">
-        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-400 text-slate-950 shrink-0">
-          OFFER
-        </span>
-        <span id="sticky-bar-text" class="truncate">
-          लॉन्च ऑफर केवल 31 Jan 2027 तक मान्य — CET Series ₹10 | 2027 All-Exams Pass ₹49
-        </span>
-      </div>
-      <a href="#plans-section" class="shrink-0 bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold px-3 py-1 rounded-lg text-xs transition">
-        Grab Offer &darr;
-      </a>
+  <div id="top-offer-bar">
+    <div class="wrap">
+      <span id="sticky-bar-text" class="truncate">लॉन्च ऑफर केवल 31 Jan 2027 तक मान्य — CET Series ₹10 | 2027 All-Exams Pass ₹49</span>
+      <a href="#plans-section">Grab Offer &darr;</a>
     </div>
   </div>
 
-  <!-- HEADER NAVIGATION (Minimal Brand & Quick Trust Links) -->
-  <header class="bg-white border-b border-slate-200">
-    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
-      <a href="#" class="flex items-center" aria-label="rssbtest.online home">
-        <img class="site-logo" src="assets/img/logo.png" alt="RSSB TEST online – Prepare, Practice, Succeed" width="560" height="264">
-      </a>
-
-      <div class="flex items-center gap-2 sm:gap-3">
-        <button type="button" onclick="openDemoModal()" class="text-xs sm:text-sm font-semibold text-blue-700 bg-blue-50 hover:bg-blue-100 px-3 py-2 rounded-xl transition">
-          Free Demo Test
-        </button>
-        <a id="header-tg-link" href="https://t.me/rssbtestonline" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-white bg-[#0088cc] hover:bg-[#0077b3] px-3 py-2 rounded-xl transition shadow-sm">
-          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
-          <span class="hidden sm:inline">Telegram</span>
-        </a>
+  <header class="site-head">
+    <div class="wrap">
+      <a href="#" aria-label="rssbtest.online home"><img src="assets/img/logo.png" alt="RSSB TEST online – Prepare, Practice, Succeed" width="560" height="264"></a>
+      <div class="head-actions">
+        <button type="button" class="btn btn-line" style="min-height:44px;font-size:1.05rem" onclick="openDemoModal()">Free Demo Test</button>
+        <a id="header-tg-link" class="btn btn-ghost tg" href="https://t.me/rssbtestonline" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.8 15.6l-.4 4.2c.6 0 .9-.3 1.2-.6l2.9-2.7 6 4.4c1.1.6 1.9.3 2.2-1L24 4.5c.4-1.6-.6-2.3-1.7-1.9L1.7 10.5c-1.5.6-1.5 1.4-.3 1.8l5.3 1.7L19 6.2c.6-.4 1.1-.2.7.2z"/></svg><span>Telegram</span></a>
       </div>
     </div>
   </header>
 
   <main>
-    <!-- SECTION 2: HERO + FREE DEMO CTA -->
-    <section class="bg-gradient-to-b from-slate-900 via-slate-900 to-slate-800 text-white pt-8 pb-12 sm:pt-12 sm:pb-16 px-4">
-      <div class="max-w-5xl mx-auto text-center">
-        <!-- Exam Alignment Pill -->
-        <div class="inline-flex items-center gap-2 bg-slate-800/90 border border-slate-700 text-emerald-300 text-xs sm:text-sm font-semibold px-3.5 py-1.5 rounded-full mb-5">
-          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-live-dot"></span>
-          <span>14–16 जनवरी 2027 CET परीक्षा के लिए 10 टेस्ट का फाइनल रिवीजन स्प्रिंट</span>
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-grid">
+          <div class="hero-in">
+            <h1><small>RSSB CET स्नातक स्तर 2026–27</small>बिल्कुल असली OMR जैसा अभ्यास</h1>
+            <p class="lede"><strong>10 टेस्ट का फाइनल रिवीजन स्प्रिंट।</strong> द्विभाषी (हिंदी और अंग्रेजी) इंटरैक्टिव HTML मॉक टेस्ट और प्रिंटेबल OMR PDF, जिसमें <strong>5वां विकल्प 'E'</strong> और <strong>&minus;0.67 नेगेटिव मार्किंग</strong> के असली नियम शामिल हैं।</p>
+            <div id="exam-countdown" aria-label="CET परीक्षा में शेष समय">
+              <p class="cd-label">14–16 जनवरी 2027 की CET परीक्षा में शेष</p>
+              <div class="cd"><b id="cd-d">--</b><span>दिन</span></div>
+              <div class="cd"><b id="cd-h">--</b><span>घंटे</span></div>
+              <div class="cd"><b id="cd-m">--</b><span>मिनट</span></div>
+              <div class="cd"><b id="cd-s">--</b><span>सेकंड</span></div>
+            </div>
+            <div class="hero-cta">
+              <a href="#plans-section" class="btn btn-red">Start 10-Test Series — ₹10</a>
+              <button type="button" class="btn btn-line" onclick="openDemoModal()">Free Demo Test (बिना लॉगिन)</button>
+            </div>
+          </div>
+
+          <div class="omr" id="omr-sheet" aria-label="OMR अभ्यास: बबल पर टैप करके देखें">
+            <div class="omr-title"><strong>OMR उत्तर पत्रक</strong><span>बबल पर टैप करें</span></div>
+            <div id="omr-rows"></div>
+            <p class="omr-foot"><span id="omr-msg">खाली छोड़े गए प्रश्नों पर कटेंगे</span><b id="omr-total">0.00</b></p>
+          </div>
         </div>
 
-        <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight max-w-3xl mx-auto">
-          RSSB Exam Test Series — <span class="text-amber-400">बिल्कुल असली OMR जैसा अभ्यास</span>
-        </h1>
-
-        <p class="mt-4 text-sm sm:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed">
-          <strong class="text-white">RSSB CET (स्नातक स्तर) 2026–27</strong> के लिए तैयार किए गए द्विभाषी (<strong class="text-white">हिंदी और अंग्रेजी</strong>) इंटरैक्टिव HTML मॉक टेस्ट और प्रिंटेबल OMR PDF — जिसमें <span class="text-amber-300 font-semibold">5वां विकल्प 'E'</span> और <span class="text-rose-300 font-semibold">&minus;0.67 नेगेटिव मार्किंग</span> के असली नियम शामिल हैं।
-        </p>
-
-        <!-- Exam countdown -->
-        <div id="exam-countdown" class="mt-6 flex items-center justify-center gap-2 sm:gap-3" aria-label="CET परीक्षा में शेष समय">
-          <div class="cd-box"><b id="cd-d">--</b><span>दिन</span></div>
-          <div class="cd-box"><b id="cd-h">--</b><span>घंटे</span></div>
-          <div class="cd-box"><b id="cd-m">--</b><span>मिनट</span></div>
-          <div class="cd-box"><b id="cd-s">--</b><span>सेकंड</span></div>
-        </div>
-
-        <!-- Primary & Secondary Hero CTAs (English Action Buttons) -->
-        <div class="mt-7 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 max-w-md sm:max-w-none mx-auto">
-          <a href="#plans-section" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-extrabold text-sm sm:text-base px-6 py-3.5 rounded-xl shadow-lg shadow-emerald-950/30 transition">
-            <span>Start 10-Test Series — ₹10</span>
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-          </a>
-
-          <button type="button" onclick="openDemoModal()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/15 border border-white/20 text-white font-bold text-sm sm:text-base px-6 py-3.5 rounded-xl transition">
-            <svg class="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-            <span>Free Demo Test (बिना लॉगिन)</span>
-          </button>
-        </div>
-
-        <!-- Micro-Trust Highlights in Hindi -->
-        <div class="mt-7 grid grid-cols-2 sm:grid-cols-4 gap-2.5 max-w-3xl mx-auto text-xs text-slate-300">
-          <div class="bg-slate-800/60 border border-slate-700/70 rounded-xl px-3 py-2.5">
-            <span class="font-bold text-white block">कुल 10 टेस्ट</span>
-            <span>टॉपिक-वाइज + 150-Q फुल मॉक</span>
-          </div>
-          <div class="bg-slate-800/60 border border-slate-700/70 rounded-xl px-3 py-2.5">
-            <span class="font-bold text-white block">5th Option 'E' नियम</span>
-            <span>असली RSSB OMR प्रैक्टिस</span>
-          </div>
-          <div class="bg-slate-800/60 border border-slate-700/70 rounded-xl px-3 py-2.5">
-            <span class="font-bold text-white block">बिना किसी ऐप के</span>
-            <span>सीधे Telegram में खुलेगा</span>
-          </div>
-          <div class="bg-slate-800/60 border border-slate-700/70 rounded-xl px-3 py-2.5">
-            <span class="font-bold text-white block">3 साल स्कोर वैधता</span>
-            <span>पटवारी व जूनियर अकाउंटेंट हेतु</span>
-          </div>
+        <div class="facts">
+          <div><b>कुल 10 टेस्ट</b><span>टॉपिक-वाइज + 150-Q फुल मॉक</span></div>
+          <div><b>5th Option 'E' नियम</b><span>असली RSSB OMR प्रैक्टिस</span></div>
+          <div><b>बिना किसी ऐप के</b><span>सीधे Telegram में खुलेगा</span></div>
+          <div><b>3 साल स्कोर वैधता</b><span>पटवारी व जूनियर अकाउंटेंट हेतु</span></div>
         </div>
       </div>
     </section>
 
-    <!-- SECTIONS 3 & 4: ACTIVE COURSE CARD (CET GRAD) & ALL-ACCESS LAUNCH CARD -->
-    <section id="plans-section" class="max-w-6xl mx-auto px-4 -mt-6 sm:-mt-8 pb-10">
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
-
-        <!-- SECTION 3: ACTIVE COURSE CARD (CET GRADUATION LEVEL - ₹10) -->
-        <article class="bg-white rounded-2xl border-2 border-emerald-500 shadow-lg p-5 sm:p-7 flex flex-col justify-between relative">
-          <div>
-            <!-- Top Badges -->
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-              <span class="inline-flex items-center gap-1.5 bg-emerald-100 text-emerald-800 text-xs font-extrabold px-3 py-1 rounded-full uppercase tracking-wide">
-                <span class="w-2 h-2 rounded-full bg-emerald-600 animate-live-dot"></span>
-                LIVE NOW
-              </span>
-              <span class="text-xs font-semibold text-slate-600 bg-slate-100 px-3 py-1 rounded-full">
-                परीक्षा तिथि: 14–16 जनवरी 2027
-              </span>
+    <section id="plans-section" class="sec" style="padding-top:0">
+      <div class="wrap">
+        <div class="plans">
+          <article class="plan plan-main">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem">
+              <span class="flag"><i></i>LIVE NOW</span>
+              <span class="flag-date">परीक्षा तिथि: 14–16 जनवरी 2027</span>
             </div>
-
-            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">
-              RSSB CET (स्नातक स्तर) — 10 टेस्ट की फाइनल रिवीजन सीरीज
-            </h2>
-            <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
-              जनवरी 2027 की संशोधित परीक्षा तिथियों के अनुसार तैयार अंतिम रिवीजन बैच। CET पास करने पर आपका स्कोर 3 साल तक पटवारी, जूनियर अकाउंटेंट और पर्यवेक्षक भर्तियों के लिए मान्य रहेगा।
-            </p>
-
-            <!-- Verified Pattern Pill -->
-            <div class="mt-4 bg-slate-50 border border-slate-200 rounded-xl p-3">
-              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">आधिकारिक RSSB OMR परीक्षा पैटर्न</div>
-              <div class="flex flex-wrap items-center gap-1.5 text-xs sm:text-sm font-bold text-slate-800">
-                <span class="bg-white border border-slate-200 px-2.5 py-1 rounded-lg">150 प्रश्न · 300 अंक</span>
-                <span class="bg-white border border-slate-200 px-2.5 py-1 rounded-lg">180 मिनट</span>
-                <span class="bg-rose-50 border border-rose-200 text-rose-700 px-2.5 py-1 rounded-lg">&minus;0.67 नेगेटिव</span>
-                <span class="bg-amber-50 border border-amber-200 text-amber-800 px-2.5 py-1 rounded-lg">5वां विकल्प 'E'</span>
-              </div>
-            </div>
-
-            <!-- Price Row -->
-            <div class="mt-5 flex items-baseline gap-3">
-              <span class="text-3xl sm:text-4xl font-extrabold text-slate-900" id="cet-price-display">₹10</span>
-              <span class="text-base sm:text-lg text-slate-400 line-through font-semibold" id="cet-mrp-display">₹99</span>
-              <span class="text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 px-2.5 py-0.5 rounded-full">
-                90% लॉन्च छूट
-              </span>
-            </div>
-
-            <!-- Inclusions Checklist in Hindi -->
-            <ul class="mt-4 space-y-2.5 text-xs sm:text-sm text-slate-700">
-              <li class="flex items-start gap-2">
-                <svg class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                <span><strong>कुल 10 टेस्ट:</strong> 6 विषयवार सेक्शनल टेस्ट (50 प्रश्न) और 4 फुल-लेंथ 150-प्रश्नों के मॉक टेस्ट (आधिकारिक सिलेबस के अनुसार)</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <svg class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                <span><strong>दोनों फॉर्मेट उपलब्ध:</strong> मोबाइल पर चलने वाले इंटरैक्टिव HTML टेस्ट + प्रिंट निकालने योग्य OMR-रेडी PDF</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <svg class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                <span><strong>द्विभाषी (हिंदी और अंग्रेजी):</strong> RSSB CET स्नातक स्तर के सभी 11 आधिकारिक सिलेबस मॉड्यूल शामिल</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <svg class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                <span><strong>नोट्स नहीं, सिर्फ टेस्ट सीरीज:</strong> परीक्षा नजदीक आने पर शॉर्ट नोट्स Telegram ग्रुप में दिए जाएंगे। कभी-कभी एक्स्ट्रा PDF भी आ सकती है, पर इसकी गारंटी नहीं।</span>
-              </li>
+            <h3>RSSB CET (स्नातक स्तर) — 10 टेस्ट की फाइनल रिवीजन सीरीज</h3>
+            <p>जनवरी 2027 की संशोधित परीक्षा तिथियों के अनुसार तैयार अंतिम रिवीजन बैच। CET पास करने पर आपका स्कोर 3 साल तक पटवारी, जूनियर अकाउंटेंट और पर्यवेक्षक भर्तियों के लिए मान्य रहेगा।</p>
+            <ul class="spec"><li>150 प्रश्न · 300 अंक</li><li>180 मिनट</li><li>&minus;0.67 नेगेटिव</li><li>5वां विकल्प 'E'</li></ul>
+            <div class="price"><span class="now" id="cet-price-display">₹10</span><span class="was" id="cet-mrp-display">₹99</span><span class="off">90% लॉन्च छूट</span></div>
+            <ul class="incl">
+              <li><strong>कुल 10 टेस्ट:</strong> 6 विषयवार सेक्शनल टेस्ट (50 प्रश्न) और 4 फुल-लेंथ 150-प्रश्नों के मॉक टेस्ट (आधिकारिक सिलेबस के अनुसार)</li>
+              <li><strong>दोनों फॉर्मेट उपलब्ध:</strong> मोबाइल पर चलने वाले इंटरैक्टिव HTML टेस्ट + प्रिंट निकालने योग्य OMR-रेडी PDF</li>
+              <li><strong>द्विभाषी (हिंदी और अंग्रेजी):</strong> RSSB CET स्नातक स्तर के सभी 11 आधिकारिक सिलेबस मॉड्यूल शामिल</li>
+              <li><strong>नोट्स नहीं, सिर्फ टेस्ट सीरीज:</strong> परीक्षा नजदीक आने पर शॉर्ट नोट्स Telegram ग्रुप में दिए जाएंगे। कभी-कभी एक्स्ट्रा PDF भी आ सकती है, पर इसकी गारंटी नहीं।</li>
             </ul>
-          </div>
-
-          <!-- Modal Triggers + Buy Button (English Action Buttons) -->
-          <div class="mt-6 pt-4 border-t border-slate-100 space-y-3">
-            <div class="grid grid-cols-2 gap-2.5">
-              <button type="button" onclick="openSyllabusModal('syllabus')" class="inline-flex items-center justify-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-xs sm:text-sm py-2.5 px-3 rounded-xl transition">
-                <svg class="w-4 h-4 text-slate-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-                <span>View Syllabus</span>
-              </button>
-              <button type="button" onclick="openSyllabusModal('schedule')" class="inline-flex items-center justify-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-xs sm:text-sm py-2.5 px-3 rounded-xl transition">
-                <svg class="w-4 h-4 text-slate-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-                <span>10-Test Schedule</span>
-              </button>
-            </div>
-
-            <button type="button" onclick="openCheckoutModal('cet-grad-10')" class="w-full bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-extrabold text-sm sm:text-base py-3.5 px-5 rounded-xl shadow-md transition flex items-center justify-center gap-2">
-              <span>Buy Now — ₹10</span>
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
-            </button>
-          </div>
-        </article>
-
-        <!-- SECTION 4: ALL-ACCESS LAUNCH CARD (2027 ALL-EXAMS PASS - ₹49) -->
-        <article class="bg-slate-900 text-white rounded-2xl border-2 border-amber-400 shadow-xl p-5 sm:p-7 flex flex-col justify-between relative">
-          <div>
-            <!-- Top Badges -->
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-              <span class="inline-flex items-center gap-1.5 bg-amber-400 text-slate-950 text-xs font-extrabold px-3 py-1 rounded-full uppercase tracking-wide">
-                ★ BEST VALUE
-              </span>
-              <span class="text-xs font-semibold text-amber-200 bg-slate-800 border border-slate-700 px-3 py-1 rounded-full">
-                ऑफर वैधता: 31 Jan 2027 तक
-              </span>
-            </div>
-
-            <h2 class="text-xl sm:text-2xl font-extrabold text-white">
-              2027 All-Exams Pass (आगामी सभी RSSB टेस्ट सीरीज)
-            </h2>
-            <p class="text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed">
-              एक बार के लॉन्च पास में सक्रिय CET स्नातक सीरीज के साथ-साथ 2026–27 की सभी आगामी राजस्थान भर्ती परीक्षाओं के टेस्ट सीरीज प्राप्त करें। परीक्षा नजदीक आने पर शॉर्ट नोट्स भी मिलेंगे।
-            </p>
-
-            <!-- Highlight Banner -->
-            <div class="mt-4 bg-slate-800/90 border border-slate-700 rounded-xl p-3">
-              <div class="text-[11px] font-bold uppercase tracking-wider text-amber-400 mb-1">2026–27 की सभी प्रमुख भर्तियां शामिल</div>
-              <div class="text-xs sm:text-sm text-slate-200 font-medium">
-                CET Grad + REET + VDO + Patwari + LDC + Lab Assistant + JEN + CET 12th + पशु परिचर
+            <div class="plan-act">
+              <div class="row">
+                <button type="button" class="btn btn-ghost" onclick="openSyllabusModal('syllabus')">View Syllabus</button>
+                <button type="button" class="btn btn-ghost" onclick="openSyllabusModal('schedule')">10-Test Schedule</button>
               </div>
+              <button type="button" class="btn btn-red" onclick="openCheckoutModal('cet-grad-10')">Buy Now — ₹10</button>
             </div>
+          </article>
 
-            <!-- Price Row -->
-            <div class="mt-5 flex items-baseline gap-3">
-              <span class="text-3xl sm:text-4xl font-extrabold text-amber-400" id="all-price-display">₹49</span>
-              <span class="text-base sm:text-lg text-slate-400 line-through font-semibold" id="all-mrp-display">₹299</span>
-              <span class="text-xs font-bold bg-amber-400/20 text-amber-300 border border-amber-400/30 px-2.5 py-0.5 rounded-full">
-                84% की भारी बचत
-              </span>
+          <article class="plan plan-pass">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem">
+              <span class="flag" style="color:var(--saffron)">BEST VALUE</span>
+              <span class="flag-date">ऑफर वैधता: 31 Jan 2027 तक</span>
             </div>
-
-            <!-- Inclusions Checklist in Hindi -->
-            <ul class="mt-4 space-y-2.5 text-xs sm:text-sm text-slate-200">
-              <li class="flex items-start gap-2">
-                <svg class="w-4 h-4 text-amber-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                <span><strong>तुरंत एक्सेस:</strong> CET स्नातक स्तर के पूरे 10 टेस्ट की सीरीज आज ही अनलॉक हो जाएगी</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <svg class="w-4 h-4 text-amber-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                <span><strong>आगामी सभी 11 परीक्षा सीरीज:</strong> प्रयोगशाला सहायक (जनवरी 2027), JEN (फरवरी 2027), REET, VDO, पटवारी व LDC के टेस्ट बिना किसी अतिरिक्त शुल्क के</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <svg class="w-4 h-4 text-amber-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                <span><strong>शॉर्ट नोट्स (परीक्षा के नजदीक):</strong> पूरे नोट्स नहीं, केवल शॉर्ट रिवीजन नोट्स — हर परीक्षा नजदीक आने पर Telegram ग्रुप में। कभी-कभी एक्स्ट्रा PDF भी आ सकती है (गारंटी नहीं)</span>
-              </li>
+            <h3>2027 All-Exams Pass (आगामी सभी RSSB टेस्ट सीरीज)</h3>
+            <p>एक बार के लॉन्च पास में सक्रिय CET स्नातक सीरीज के साथ-साथ 2026–27 की सभी आगामी राजस्थान भर्ती परीक्षाओं के टेस्ट सीरीज प्राप्त करें। परीक्षा नजदीक आने पर शॉर्ट नोट्स भी मिलेंगे।</p>
+            <div class="price"><span class="now" id="all-price-display">₹49</span><span class="was" id="all-mrp-display">₹299</span><span class="off">84% की भारी बचत</span></div>
+            <div class="pass-exams"><b>2026–27 की सभी प्रमुख भर्तियां शामिल</b>CET Grad + REET + VDO + Patwari + LDC + Lab Assistant + JEN + CET 12th + पशु परिचर</div>
+            <ul class="incl">
+              <li><strong>तुरंत एक्सेस:</strong> CET स्नातक स्तर के पूरे 10 टेस्ट की सीरीज आज ही अनलॉक हो जाएगी</li>
+              <li><strong>आगामी सभी 11 परीक्षा सीरीज:</strong> प्रयोगशाला सहायक (जनवरी 2027), JEN (फरवरी 2027), REET, VDO, पटवारी व LDC के टेस्ट बिना किसी अतिरिक्त शुल्क के</li>
+              <li><strong>शॉर्ट नोट्स (परीक्षा के नजदीक):</strong> पूरे नोट्स नहीं, केवल शॉर्ट रिवीजन नोट्स — हर परीक्षा नजदीक आने पर Telegram ग्रुप में। कभी-कभी एक्स्ट्रा PDF भी आ सकती है (गारंटी नहीं)</li>
             </ul>
-          </div>
-
-          <!-- Unlock All Button -->
-          <div class="mt-6 pt-4 border-t border-slate-800">
-            <div class="text-[11px] text-slate-400 text-center mb-2.5">
-              लॉन्च ऑफर 31 जनवरी 2027 को समाप्त · 2026–27 चक्र के लिए एकमुश्त भुगतान
+            <div class="plan-act">
+              <p class="note">लॉन्च ऑफर 31 जनवरी 2027 को समाप्त · 2026–27 चक्र के लिए एकमुश्त भुगतान</p>
+              <button type="button" class="btn btn-gold" onclick="openCheckoutModal('all-access-49')">Unlock All — ₹49</button>
             </div>
-            <button type="button" onclick="openCheckoutModal('all-access-49')" class="w-full bg-amber-400 hover:bg-amber-300 active:scale-[0.99] text-slate-950 font-extrabold text-sm sm:text-base py-3.5 px-5 rounded-xl shadow-lg transition flex items-center justify-center gap-2">
-              <span>Unlock All — ₹49</span>
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
-            </button>
-          </div>
-        </article>
-
-      </div>
-
-      <!-- Unofficial Subject Breakdown Note in Hindi -->
-      <div class="mt-6 bg-blue-50/80 border border-blue-200 rounded-2xl p-4 text-xs sm:text-sm text-slate-700">
-        <div class="font-bold text-blue-950 mb-1">
-          विषयवार संभावित प्रश्न भार (केवल तैयारी रणनीति के लिए अनौपचारिक अनुमान):
+          </article>
         </div>
-        <p class="leading-relaxed">
-          RSSB की आधिकारिक विज्ञप्ति में विषयवार प्रश्नों की निश्चित संख्या निर्धारित नहीं है। विगत परीक्षाओं के विश्लेषण के आधार पर हमारे मॉक टेस्ट में यह संतुलन रखा गया है: <strong>मानसिक योग्यता, रीजनिंग एवं गणित (~45 प्रश्न)</strong>, <strong>सामान्य विज्ञान, भारतीय इतिहास/राजव्यवस्था/भूगोल एवं करंट अफेयर्स (~38 प्रश्न)</strong>, <strong>राजस्थान सामान्य ज्ञान (~30 प्रश्न)</strong>, <strong>सामान्य हिंदी एवं अंग्रेजी (~22 प्रश्न)</strong>, तथा <strong>कंप्यूटर ज्ञान (~15 प्रश्न)</strong>।
-        </p>
+        <p class="footnote"><strong>विषयवार संभावित प्रश्न भार (अनौपचारिक अनुमान, केवल तैयारी रणनीति के लिए):</strong> RSSB की आधिकारिक विज्ञप्ति में विषयवार प्रश्नों की निश्चित संख्या निर्धारित नहीं है। विगत परीक्षाओं के विश्लेषण के आधार पर हमारे मॉक टेस्ट में यह संतुलन रखा गया है: <strong>मानसिक योग्यता, रीजनिंग एवं गणित (~45 प्रश्न)</strong>, <strong>सामान्य विज्ञान, भारतीय इतिहास/राजव्यवस्था/भूगोल एवं करंट अफेयर्स (~38 प्रश्न)</strong>, <strong>राजस्थान सामान्य ज्ञान (~30 प्रश्न)</strong>, <strong>सामान्य हिंदी एवं अंग्रेजी (~22 प्रश्न)</strong>, तथा <strong>कंप्यूटर ज्ञान (~15 प्रश्न)</strong>।</p>
       </div>
     </section>
 
-    <!-- SECTION 5: PLAN COMPARISON TABLE (Compact 4-Row Table) -->
-    <section class="max-w-4xl mx-auto px-4 py-8">
-      <div class="text-center mb-6">
-        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">दोनों प्लान की तुलना करें</h2>
-        <p class="text-xs sm:text-sm text-slate-600 mt-1">केवल CET रिवीजन या 2026–27 की सभी राजस्थान भर्तियों का संपूर्ण पैक चुनें</p>
-      </div>
-
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-        <table class="w-full text-left border-collapse text-xs sm:text-sm">
-          <thead>
-            <tr class="bg-slate-100 border-b border-slate-200 text-slate-900">
-              <th class="py-3.5 px-3 sm:px-5 font-bold">सुविधा (Feature)</th>
-              <th class="py-3.5 px-3 sm:px-5 font-extrabold text-emerald-700">CET Sprint (₹10)</th>
-              <th class="py-3.5 px-3 sm:px-5 font-extrabold text-amber-700 bg-amber-50/70">2027 All-Exams (₹49)</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-slate-200">
-            <tr>
-              <td class="py-3.5 px-3 sm:px-5 font-semibold text-slate-800">कोर्स वैधता</td>
-              <td class="py-3.5 px-3 sm:px-5 text-slate-600">CET स्नातक परीक्षा (जनवरी 2027) तक</td>
-              <td class="py-3.5 px-3 sm:px-5 font-semibold text-slate-900 bg-amber-50/40">संपूर्ण 2026–27 भर्ती चक्र तक</td>
-            </tr>
-            <tr>
-              <td class="py-3.5 px-3 sm:px-5 font-semibold text-slate-800">अनलॉक परीक्षाएं</td>
-              <td class="py-3.5 px-3 sm:px-5 text-slate-600">केवल CET (स्नातक स्तर)</td>
-              <td class="py-3.5 px-3 sm:px-5 font-semibold text-slate-900 bg-amber-50/40">CET Grad + आगामी सभी 11 RSSB परीक्षाएं</td>
-            </tr>
-            <tr>
-              <td class="py-3.5 px-3 sm:px-5 font-semibold text-slate-800">इंटरैक्टिव HTML मॉक</td>
-              <td class="py-3.5 px-3 sm:px-5 text-slate-600">10 द्विभाषी टेस्ट (5th Option 'E' सहित)</td>
-              <td class="py-3.5 px-3 sm:px-5 font-semibold text-slate-900 bg-amber-50/40">सभी 10 CET + हर नए बैच के मॉक टेस्ट</td>
-            </tr>
-            <tr>
-              <td class="py-3.5 px-3 sm:px-5 font-semibold text-slate-800">शॉर्ट नोट्स / एक्स्ट्रा PDF</td>
-              <td class="py-3.5 px-3 sm:px-5 text-slate-600">परीक्षा नजदीक आने पर शॉर्ट नोट्स (एक्स्ट्रा PDF आ भी सकती है, नहीं भी)</td>
-              <td class="py-3.5 px-3 sm:px-5 font-semibold text-slate-900 bg-amber-50/40">हर परीक्षा के नजदीक शॉर्ट नोट्स (एक्स्ट्रा PDF आ भी सकती है, नहीं भी)</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- SECTION 6: COMING SOON GRID (All 11 Upcoming RSSB / Rajasthan Exams) -->
-    <section id="coming-soon-section" class="max-w-6xl mx-auto px-4 py-10">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
-        <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-3 py-1 rounded-full">
-            2026–27 Recruitment Pipeline
-          </span>
-          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-2">
-            आगामी RSSB और राजस्थान राज्य भर्ती टेस्ट सीरीज
-          </h2>
-          <p class="text-xs sm:text-sm text-slate-600 mt-1">
-            नीचे दी गई सभी 11 भर्तियों की टेस्ट सीरीज लाइव होते ही <strong>2027 All-Exams Pass (₹49)</strong> धारकों को निःशुल्क मिलेंगी।
-          </p>
-        </div>
-
-        <a id="notify-tg-btn" href="https://t.me/rssbtestonline" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-[#0088cc] hover:bg-[#0077b3] text-white font-bold text-xs sm:text-sm px-4 py-3 rounded-xl shadow-sm transition shrink-0">
-          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
-          <span>Notify Me on Telegram</span>
-        </a>
-      </div>
-
-      <!-- Responsive 2-column (mobile) / 3-column (desktop) Grid -->
-      <div id="coming-soon-grid" class="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
-        <!-- Populated dynamically from APP_CONFIG.comingSoonExams -->
-      </div>
-
-      <p class="mt-4 text-[11px] sm:text-xs text-slate-500 text-center">
-        परीक्षा तिथियां और आगामी भर्तियों की स्थिति सार्वजनिक कैलेंडर से संकलित की गई हैं और भर्ती बोर्ड द्वारा संशोधित की जा सकती हैं।
-      </p>
-    </section>
-
-    <!-- SECTION 7: 3-STEP HOW-TO-BUY STRIP -->
-    <section class="bg-white border-y border-slate-200 py-10 px-4">
-      <div class="max-w-5xl mx-auto">
-        <div class="text-center mb-7">
-          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">केवल 3 आसान चरणों में बैच जॉइन करें</h2>
-          <p class="text-xs sm:text-sm text-slate-600 mt-1">बिना किसी अतिरिक्त गेटवे चार्ज के सीधा UPI QR भुगतान और Telegram ग्रुप एक्सेस</p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
-          <!-- Step 1 -->
-          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 relative">
-            <div class="w-8 h-8 rounded-xl bg-slate-900 text-white font-extrabold text-sm flex items-center justify-center mb-3">
-              1
-            </div>
-            <h3 class="font-bold text-slate-900 text-sm sm:text-base">QR स्कैन करें और सटीक शुल्क भरें</h3>
-            <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
-              <strong>Buy Now (₹10)</strong> या <strong>Unlock All (₹49)</strong> पर क्लिक करें, UPI QR स्कैन करें (या <code class="bg-slate-200 px-1 rounded text-slate-800">educivil@ptyes</code> कॉपी करें) और PhonePe, GPay या Paytm से भुगतान करें।
-            </p>
-          </div>
-
-          <!-- Step 2 -->
-          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 relative">
-            <div class="w-8 h-8 rounded-xl bg-[#0088cc] text-white font-extrabold text-sm flex items-center justify-center mb-3">
-              2
-            </div>
-            <h3 class="font-bold text-slate-900 text-sm sm:text-base">Telegram पर पेमेंट स्क्रीनशॉट भेजें</h3>
-            <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
-              चेकआउट में दिए गए <strong>"I Have Paid — Send Screenshot on Telegram"</strong> बटन को दबाएं। इससे एडमिन की चैट आपके कोर्स के नाम के साथ अपने आप खुल जाएगी।
-            </p>
-          </div>
-
-          <!-- Step 3 -->
-          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 relative">
-            <div class="w-8 h-8 rounded-xl bg-emerald-600 text-white font-extrabold text-sm flex items-center justify-center mb-3">
-              3
-            </div>
-            <h3 class="font-bold text-slate-900 text-sm sm:text-base">प्राइवेट ग्रुप लिंक प्राप्त करें</h3>
-            <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
-              सपोर्ट समय (सुबह 8:00 – रात 10:00 बजे) के भीतर <strong>15–30 मिनट</strong> में आपको प्राइवेट Telegram ग्रुप का वन-टाइम इनवाइट लिंक मिल जाएगा।
-            </p>
-          </div>
+    <section class="sec" style="padding-top:0">
+      <div class="wrap">
+        <div class="sec-head"><h2>दोनों प्लान की तुलना करें</h2><p>केवल CET रिवीजन या 2026–27 की सभी राजस्थान भर्तियों का संपूर्ण पैक चुनें</p></div>
+        <div class="tbl-wrap">
+          <table class="cmp">
+            <thead><tr><th scope="col">सुविधा</th><th scope="col">CET Sprint (₹10)</th><th scope="col">2027 All-Exams (₹49)</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">कोर्स वैधता</th><td>CET स्नातक परीक्षा (जनवरी 2027) तक</td><td>संपूर्ण 2026–27 भर्ती चक्र तक</td></tr>
+              <tr><th scope="row">अनलॉक परीक्षाएं</th><td>केवल CET (स्नातक स्तर)</td><td>CET Grad + आगामी सभी 11 RSSB परीक्षाएं</td></tr>
+              <tr><th scope="row">इंटरैक्टिव HTML मॉक</th><td>10 द्विभाषी टेस्ट (5th Option 'E' सहित)</td><td>सभी 10 CET + हर नए बैच के मॉक टेस्ट</td></tr>
+              <tr><th scope="row">शॉर्ट नोट्स / एक्स्ट्रा PDF</th><td>परीक्षा नजदीक आने पर शॉर्ट नोट्स (एक्स्ट्रा PDF आ भी सकती है, नहीं भी)</td><td>हर परीक्षा के नजदीक शॉर्ट नोट्स (एक्स्ट्रा PDF आ भी सकती है, नहीं भी)</td></tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 8: FAQ ACCORDION -->
-    <section class="max-w-3xl mx-auto px-4 py-10">
-      <div class="text-center mb-6">
-        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">अक्सर पूछे जाने वाले प्रश्न (FAQ)</h2>
-        <p class="text-xs sm:text-sm text-slate-600 mt-1">मोबाइल पर HTML टेस्ट खोलने, OMR नियमों और बैच एक्सेस से जुड़ी जानकारी</p>
+    <section id="coming-soon-section" class="sec" style="background:var(--sheet);border-block:1px solid var(--rule)">
+      <div class="wrap">
+        <div class="up-head">
+          <div class="sec-head">
+            <h2>आगामी RSSB और राजस्थान राज्य भर्ती टेस्ट सीरीज</h2>
+            <p>नीचे दी गई सभी 11 भर्तियों की टेस्ट सीरीज लाइव होते ही <strong>2027 All-Exams Pass (₹49)</strong> धारकों को निःशुल्क मिलेंगी।</p>
+          </div>
+          <a id="notify-tg-btn" class="btn btn-ink tg" href="https://t.me/rssbtestonline" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.8 15.6l-.4 4.2c.6 0 .9-.3 1.2-.6l2.9-2.7 6 4.4c1.1.6 1.9.3 2.2-1L24 4.5c.4-1.6-.6-2.3-1.7-1.9L1.7 10.5c-1.5.6-1.5 1.4-.3 1.8l5.3 1.7L19 6.2c.6-.4 1.1-.2.7.2z"/></svg><span>Notify Me on Telegram</span></a>
+        </div>
+        <div id="coming-soon-grid"></div>
+        <p class="footnote">परीक्षा तिथियां और आगामी भर्तियों की स्थिति सार्वजनिक कैलेंडर से संकलित की गई हैं और भर्ती बोर्ड द्वारा संशोधित की जा सकती हैं।</p>
       </div>
+    </section>
 
-      <div id="faq-accordion" class="space-y-3">
-        <!-- Populated dynamically from APP_CONFIG.faqs -->
+    <section class="sec">
+      <div class="wrap">
+        <div class="sec-head"><h2>केवल 3 आसान चरणों में बैच जॉइन करें</h2><p>बिना किसी अतिरिक्त गेटवे चार्ज के सीधा UPI QR भुगतान और Telegram ग्रुप एक्सेस</p></div>
+        <ol class="steps">
+          <li><h3>QR स्कैन करें और सटीक शुल्क भरें</h3><p><strong>Buy Now (₹10)</strong> या <strong>Unlock All (₹49)</strong> पर क्लिक करें, UPI QR स्कैन करें (या <code>educivil@ptyes</code> कॉपी करें) और PhonePe, GPay या Paytm से भुगतान करें।</p></li>
+          <li><h3>Telegram पर पेमेंट स्क्रीनशॉट भेजें</h3><p>चेकआउट में दिए गए <strong>"I Have Paid — Send Screenshot on Telegram"</strong> बटन को दबाएं। इससे एडमिन की चैट आपके कोर्स के नाम के साथ अपने आप खुल जाएगी।</p></li>
+          <li><h3>प्राइवेट ग्रुप लिंक प्राप्त करें</h3><p>सपोर्ट समय (सुबह 8:00 – रात 10:00 बजे) के भीतर <strong>15–30 मिनट</strong> में आपको प्राइवेट Telegram ग्रुप का वन-टाइम इनवाइट लिंक मिल जाएगा।</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="sec" style="padding-top:0">
+      <div class="wrap">
+        <div class="sec-head"><h2>अक्सर पूछे जाने वाले प्रश्न (FAQ)</h2><p>मोबाइल पर HTML टेस्ट खोलने, OMR नियमों और बैच एक्सेस से जुड़ी जानकारी</p></div>
+        <div id="faq-accordion"></div>
       </div>
     </section>
   </main>
 
-  <!-- SECTION 9: LEGAL & CONTACT FOOTER -->
-  <footer class="bg-slate-950 text-slate-400 pt-10 pb-12 px-4 border-t border-slate-800">
-    <div class="max-w-5xl mx-auto space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-800">
-        <div>
-          <span class="font-extrabold text-white text-lg tracking-tight">
-            rssbtest<span class="text-blue-400">.online</span>
-          </span>
-          <p class="text-xs text-slate-400 mt-1">
-            सपोर्ट समय: <strong>सुबह 8:00 AM – रात 10:00 PM IST</strong> (15–30 मिनट में मैन्युअल वेरिफिकेशन)
-          </p>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-3 text-xs font-semibold">
-          <a id="footer-tg-link" href="https://t.me/rssbtestonline" target="_blank" rel="noopener noreferrer" class="bg-slate-800 hover:bg-slate-700 text-white px-4 py-2.5 rounded-xl transition">
-            Telegram Admin (@rssbtestonline)
-          </a>
-          <a href="https://rssb.rajasthan.gov.in" target="_blank" rel="noopener noreferrer" class="bg-slate-900 border border-slate-700 hover:border-slate-500 text-slate-200 px-4 py-2.5 rounded-xl transition">
-            Official RSSB Portal &nearr;
-          </a>
+  <footer class="site-foot">
+    <div class="wrap">
+      <div class="foot-top">
+        <div><span class="brand">rssbtest<span>.online</span></span><p style="margin:.25rem 0 0">सपोर्ट समय: <strong style="color:#fff">सुबह 8:00 AM – रात 10:00 PM IST</strong> (15–30 मिनट में मैन्युअल वेरिफिकेशन)</p></div>
+        <div class="foot-links">
+          <a id="footer-tg-link" href="https://t.me/rssbtestonline" target="_blank" rel="noopener noreferrer">Telegram Admin (@rssbtestonline)</a>
+          <a href="https://rssb.rajasthan.gov.in" target="_blank" rel="noopener noreferrer">Official RSSB Portal &nearr;</a>
         </div>
       </div>
-
-      <!-- Mandatory Legal Disclaimers in Hindi -->
-      <div class="space-y-3 text-[11px] sm:text-xs leading-relaxed text-slate-400">
-        <p>
-          <strong class="text-slate-200">अस्वीकरण (Disclaimer):</strong> rssbtest.online एक स्वतंत्र शैक्षणिक मॉक-टेस्ट प्लेटफॉर्म है और यह राजस्थान कर्मचारी चयन बोर्ड (RSSB/RSMSSB), माध्यमिक शिक्षा बोर्ड अजमेर (BSER), या राजस्थान सरकार से संबद्ध, अधिकृत या समर्थित नहीं है। आधिकारिक विज्ञप्ति, पाठ्यक्रम और प्रवेश पत्र के लिए हमेशा <a href="https://rssb.rajasthan.gov.in" target="_blank" rel="noopener noreferrer" class="underline text-slate-300 hover:text-white">rssb.rajasthan.gov.in</a> की जांच करें।
-        </p>
-        <p>
-          <strong class="text-slate-200">ऑफर अवधि एवं रिफंड नीति:</strong> लॉन्च मूल्य (₹10 सिंगल सीरीज / ₹49 2027 All-Exams Pass) केवल 31 जनवरी 2027 तक मान्य है। चूंकि टेस्ट सीरीज और शॉर्ट नोट्स डिजिटल सामग्री हैं जो प्राइवेट Telegram ग्रुप के माध्यम से तुरंत प्रदान किए जाते हैं, इसलिए ग्रुप इनवाइट लिंक जारी होने के बाद शुल्क वापस (Refund) नहीं किया जाएगा।
-        </p>
-      </div>
-
-      <nav class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-400" aria-label="Legal">
-        <a href="terms.html" class="hover:text-white underline">नियम व शर्तें</a>
-        <a href="privacy.html" class="hover:text-white underline">प्राइवेसी पॉलिसी</a>
-        <a href="refund.html" class="hover:text-white underline">रिफंड पॉलिसी</a>
-        <a href="contact.html" class="hover:text-white underline">संपर्क करें</a>
-      </nav>
-
-      <div class="pt-2 text-[11px] text-slate-500 flex flex-col sm:flex-row justify-between gap-2">
-        <span>&copy; 2026–2027 rssbtest.online · सर्वाधिकार सुरक्षित।</span>
-        <span>राजस्थान प्रतियोगी परीक्षाओं के अभ्यर्थियों के लिए निर्मित</span>
+      <div class="legal">
+        <p><strong>अस्वीकरण (Disclaimer):</strong> rssbtest.online एक स्वतंत्र शैक्षणिक मॉक-टेस्ट प्लेटफॉर्म है और यह राजस्थान कर्मचारी चयन बोर्ड (RSSB/RSMSSB), माध्यमिक शिक्षा बोर्ड अजमेर (BSER), या राजस्थान सरकार से संबद्ध, अधिकृत या समर्थित नहीं है। आधिकारिक विज्ञप्ति, पाठ्यक्रम और प्रवेश पत्र के लिए हमेशा <a href="https://rssb.rajasthan.gov.in" target="_blank" rel="noopener noreferrer">rssb.rajasthan.gov.in</a> की जांच करें।</p>
+        <p><strong>ऑफर अवधि एवं रिफंड नीति:</strong> लॉन्च मूल्य (₹10 सिंगल सीरीज / ₹49 2027 All-Exams Pass) केवल 31 जनवरी 2027 तक मान्य है। चूंकि टेस्ट सीरीज और शॉर्ट नोट्स डिजिटल सामग्री हैं जो प्राइवेट Telegram ग्रुप के माध्यम से तुरंत प्रदान किए जाते हैं, इसलिए ग्रुप इनवाइट लिंक जारी होने के बाद शुल्क वापस (Refund) नहीं किया जाएगा।</p>
+        <nav class="foot-links" aria-label="Legal"><a href="terms.html">नियम व शर्तें</a><a href="privacy.html">प्राइवेसी पॉलिसी</a><a href="refund.html">रिफंड पॉलिसी</a><a href="contact.html">संपर्क करें</a></nav>
+        <p>&copy; 2026–2027 rssbtest.online · सर्वाधिकार सुरक्षित। राजस्थान प्रतियोगी परीक्षाओं के अभ्यर्थियों के लिए निर्मित।</p>
       </div>
     </div>
   </footer>
